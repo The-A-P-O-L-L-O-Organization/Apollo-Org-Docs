@@ -6,305 +6,87 @@ sidebar_position: 2
 
 Complete guide to using Nikolai-Bot for Nation Roleplay games
 
-This guide covers everything you need to know to effectively use Nikolai-Bot in your Nation Roleplay games, whether you're a Game Master setting up a new game or a player managing your nation.
-
 ## Roles & Permissions
-
-Nikolai-Bot has a permission system that ensures Game Masters maintain control while allowing players appropriate autonomy.
 
 ### Game Master
 
-Game Masters have full control over the bot and the game world. Responsibilities include:
+Game Masters have full control over the bot and game world. GM commands include nation create/edit/delete, economy management, military adjustments, turn processing, war resolution, and game settings configuration.
 
-- **Game Setup** - Creating the initial game state, configuring settings like turn intervals
-- **Turn Processing** - Advancing the game world every 12 hours (or as configured)
-- **Game Balance** - Adjusting nation statistics, event probabilities, and economy settings
-- **Dispute Resolution** - Investigating issues and correcting data when needed
-- **Player Management** - Removing disruptive players or revoking permissions as needed
-
-Game Masters execute GM-only commands from the `/admin` command category and can override any game setting.
+GMs are identified by having the role specified in `GM_ROLE_NAME` (default: "GM"). The override system provides a code-based temporary elevation that bypasses this role check.
 
 ### Nation Leaders
 
-Nation Leaders have full control of their nation. They can:
-
-- **Manage Economy** - Set budgets, take loans, establish trade routes
-- **Command Military** - Build units, declare wars, manage military doctrine
-- **Conduct Research** - Choose technology paths and direct research efforts
-- **Conduct Diplomacy** - Form alliances, declare wars, negotiate treaties
-- **Publish Press Releases** - Communicate with other nations through official statements
-
-Nation Leaders must be explicitly assigned to a nation by the Game Master.
+Nation Leaders control their assigned nation. They can manage their economy, command military forces, conduct diplomacy, set research, and publish press releases.
 
 ### Nation Members
 
-Nation Members have limited permissions within their nation. They can:
-
-- **View all nation statistics** - See economic, military, and diplomatic status
-- **Execute some commands** - Contribute to nation building with GM approval
-- **Read press releases** - Stay informed of diplomatic developments
-- **View foreign intelligence** - See limited information about rival nations
-
-Nation Members cannot execute commands that modify the nation state without special permission.
+Nation Members can view nation statistics and some public information. They cannot execute commands that modify the nation state.
 
 ### Everyone
 
-All Discord users can:
-
-- **View nation profiles** - See public information about any nation
-- **View rankings** - See leaderboards for military, economy, and other metrics
-- **Read press releases** - Stay informed of diplomatic developments
+All Discord users can view nation profiles, rankings, and read press releases.
 
 ## Game Concepts
 
-Understanding these core concepts is essential for effective gameplay.
-
 ### Nations & Statistics
 
-Each nation is a discrete entity with detailed statistics tracking its capabilities:
-
-- **Population** - Total citizens; affects military recruitment and productivity
-- **Capital** - Home location; determines nation location on world map
-- **GDP** - Economic output; determines resource generation and military capacity
-- **Budget** - Available spending; replenished each turn
-- **Stability** - Political stability; affects economic growth and coup risk
-- **Prestige** - International standing; improved by military victories and treaties
-- **Infrastructure Level** - Quality of national infrastructure; improves resource production
-- **Happiness** - Citizen satisfaction; affects productivity and military morale
-- **Government Type** - Democratic, Authoritarian, Monarchy, etc.; each has unique bonuses
-- **National Spirits** - Ideologies and traits that provide mechanical bonuses/penalties
+Each nation tracks: population, capital, GDP, budget, stability, nukes, military forces (army/airforce/navy with sub-fields), currencies, resources, national spirits, research, loans, and production queues.
 
 ### Turns & Turn Processing
 
-The game world advances on a turn-based schedule:
+The game advances on a configurable schedule (default 12 hours). Turn processing via node-cron includes income generation, production advancement, research progress, loan interest accrual, spirit effects, and random event triggering.
 
-- Turns occur automatically every 12 hours (configurable by GM)
-- Each turn processes events, advances research, and generates resources
-- Nation Leaders receive a turn reminder 1 hour before processing
-- All nations' actions are resolved simultaneously (no action advantage)
-- Audit logs record every change made during turn processing
+### Economy
 
-Turn processing includes:
-- Resource generation based on infrastructure and population
-- Economic adjustments (inflation, loans, interest)
-- Military unit production completion
-- Research progress advancement
-- Random event generation
-- Automatic event resolution (wars, crises, etc.)
+Multi-currency system with GDP, budgets, income maps, loans with interest, trade routes, sanctions, black market, currency exchange rates, and economic crises.
 
-### Resources & Economy
+### Military
 
-Nations track multiple economic metrics:
+Three branches (army, airforce, navy) with production queues, battle simulation with terrain/modifiers/dice rolls, military doctrines, mercenary companies, occupations, and arms control treaties.
 
-- **Primary Currency** - National currency controlled by each nation
-- **Treasury** - Current cash reserves
-- **Budget** - Spending allocation each turn
-- **GDP** - Economic output; affects production capacity
-- **Trade Agreements** - Bilateral trade providing regular income
-- **Loans** - Borrowing for immediate capital; increases debt
-- **Taxes** - Revenue source; higher taxes reduce happiness
-- **Production** - Manufacturing capacity; limited by GDP and infrastructure
+### Diplomacy
 
-The economy is interconnected: high taxes increase revenue but reduce happiness, which reduces productivity and GDP, which reduces future revenue. Strategic economic management is crucial.
+Wars with sides and outcomes, alliances with voting, treaties (alliance/non-aggression/trade/defensive/military access/vassalage), espionage with 8 operation types, world council with resolutions and veto power, coups with support factors.
 
-### Military Forces
+### Research
 
-Each nation commands three military branches with distinct roles:
+Technology tree with categories (military/economy/infrastructure/science/social/special), prerequisites, costs, and effects. Custom tech creation available to GMs.
 
-- **Army** - Infantry and ground forces; effective against other ground forces
-- **Airforce** - Aircraft and air units; provides air superiority and bombing capability
-- **Navy** - Naval vessels; controls sea lanes and amphibious operations
+### National Spirits
 
-Each military unit has:
-- **Production Queue** - Time required to build (varies by unit type)
-- **Deployment Status** - Active, in garrison, or under repair
-- **Combat Effectiveness** - Based on unit type, military doctrine, and morale
-- **Supply Requirements** - Cost to maintain (deducted from budget each turn)
+Traits providing mechanical bonuses/penalties across 9 effect types including income, production speed, research speed, stability, military, diplomacy, resource income, maintenance, and population growth.
 
-### Diplomacy & Relations
+## Command Categories
 
-Nations interact through diplomatic actions:
+Commands are organized into 13 categories. See the Command Reference for complete details.
 
-- **Wars** - Declare war to attack another nation; automatic peace after treaty
-- **Alliances** - Join blocs for mutual defense
-- **Trade Agreements** - Bilateral trade for regular income
-- **Treaties** - Establish formal relationships (non-aggression, defense, etc.)
-- **Sanctions** - Impose economic penalties on rival nations
-- **Espionage** - Intelligence operations to gather information or sabotage
-
-All diplomatic actions have historical records and impact international reputation.
-
-### Reputation & Influence
-
-Nations gain or lose reputation through actions:
-
-- **Military Victory** - Winning wars increases prestige
-- **Treaty Compliance** - Honoring agreements builds trustworthiness
-- **Treaty Violation** - Breaking agreements damages reputation
-- **War Aggression** - Unprovoked wars reduce prestige
-- **Economic Aid** - Providing loans or trade benefits increase goodwill
-
-High reputation unlocks diplomatic advantages; low reputation leads to isolation and coalition formation against you.
-
-## Command Categories Overview
-
-Nikolai-Bot organizes commands into logical categories. Here's a brief overview:
-
-### Nation Commands
-
-Create and manage your nation's basic properties:
-- Nation creation and configuration
-- National spirits assignment
-- Leadership changes
-- Nation profiles and statistics
-
-### Economy Commands
-
-Control your nation's financial systems:
-- Budget management and allocation
-- Currency transfers between nations
-- Transaction history and auditing
-- Loan management and debt tracking
-- Trade route establishment and management
-
-### Military Commands
-
-Build and manage your military forces:
-- Military unit production and queuing
-- Military force deployment and positioning
-- Battle simulation and combat resolution
-- Military doctrine assignment
-- Occupation and territory management
-
-### Diplomacy Commands
-
-Manage relationships with other nations:
-- War declaration and treaty negotiation
-- Alliance formation and management
-- Trade agreement establishment
-- Espionage operations
-- Coup attempts and government changes
-
-### Research Commands
-
-Advance your nation's technology:
-- Technology tree navigation and selection
-- Research progress tracking
-- Technology unlocking and benefit application
-
-### Resource Commands
-
-Manage production and resources:
-- Resource production monitoring
-- Infrastructure building and upgrading
-- Wonder and mega-project construction
-- Resource allocation and distribution
-
-### Social Commands
-
-Share your nation's story:
-- Press release publication
-- Nation reputation checking
-- Crisis event handling
-
-### Time/Turn Commands
-
-Manage the game's temporal flow:
-- Turn reminders and scheduling
-- Upcoming event notification
-- Turn processing status
-
-### Quality of Life Commands
-
-Convenience features for efficient gameplay:
-- Nation profiles and leaderboards
-- Bulk operations and batch commands
-- Information lookups and statistics
-
-## Common Workflows
-
-Here are common tasks you'll perform in Nikolai-Bot:
-
-### Creating a Nation
-
-1. Use `/nation create` with your nation name, population, and capital
-2. Set your government type with `/nation government`
-3. Assign national spirits with `/spirits assign` to customize your nation
-4. Check your initial stats with `/nation profile`
-5. Start planning your first turn
-
-### Managing Economy
-
-1. Review your budget with `/economy view`
-2. Check transaction history with `/transactions history`
-3. Allocate spending with `/economy budget`
-4. Take loans if needed with `/loan request`
-5. Monitor GDP and production capacity
-
-### Building Military Forces
-
-1. View current forces with `/military view`
-2. Queue new units with `/military produce army` (or navy/airforce)
-3. Check production progress with `/military queue`
-4. Assign doctrine with `/doctrine set`
-5. Deploy units to strategic positions with `/military deploy`
-
-### Starting a War
-
-1. Check rival nation strength with `/nation profile [nation]`
-2. Assess your military readiness with `/military view`
-3. Declare war with `/war declare [nation]`
-4. Simulate battle outcomes with `/battle simulate`
-5. Manage occupied territories post-victory with `/occupation manage`
-
-### Establishing Trade
-
-1. Identify potential trade partners with `/nation rankings economy`
-2. Propose trade with `/trade propose [nation] [resources]`
-3. Wait for acceptance or negotiate terms
-4. Receive automatic trade benefits each turn
-
-### Research & Advancement
-
-1. View your technology tree with `/research tree`
-2. Choose a research focus with `/research focus`
-3. Monitor progress with `/research status`
-4. Unlock new technologies as research completes
-5. Apply technology benefits with `/research apply`
+- **Nation** - Create, view, edit, delete, assign nations; manage spirits
+- **Economy** - View/set/adjust economy, transfers, loans, transactions, trade, sanctions, black market, exchange, crises
+- **Military** - View/set military, battle simulator, doctrines, occupation, arms treaties, mercenaries
+- **Units** - List/view/create unit type definitions
+- **Resources** - List/view/adjust resources and income
+- **Diplomacy** - War, treaties, alliances, espionage, council, government, coups
+- **Social** - Press releases, reputation, global crises
+- **Gameplay** - Infrastructure, projects/wonders, fog of war
+- **Research** - Research management and technology CRUD
+- **Time** - Turn info/processing/preview/schedule, year management
+- **QoL** - Bulk operations, nation profiles, turn reminders
+- **Admin** - Audit logs, backup, settings, maintenance/override, savestates
+- **Info** - About, help, history timeline, leaderboards
 
 ## Best Practices
 
-Following these practices will improve your gameplay experience:
+### For Game Masters
 
-### Tips for Game Masters
+- Schedule consistent turns; players benefit from predictable timing
+- Use the backup command regularly to export game data
+- Leverage the audit log to investigate disputes
+- Test new features in a development environment first
 
-- **Schedule consistent turns** - Players benefit from predictable timing; avoid sudden schedule changes
-- **Maintain game balance** - Monitor nation strength; use events to challenge dominant powers
-- **Investigate disputes** - Use audit logs to resolve conflicts fairly
-- **Communicate clearly** - Set expectations about rules, turn timing, and victory conditions
-- **Back up your data** - Regularly backup your MongoDB to prevent data loss
-- **Test commands before play** - Understand the bot before deploying to your community
+### For Nation Leaders
 
-### Nation Management Tips
-
-- **Diversify your economy** - Don't rely on a single trade partner; build financial resilience
-- **Plan military spending** - Military costs accumulate; ensure your budget covers upkeep
-- **Use infrastructure** - Infrastructure investments pay dividends long-term through production bonuses
-- **Watch your stability** - Economic collapse and coup risk increase when stability drops below 40%
-- **Manage happiness** - Higher taxes fund military but reduce happiness; find balance
-
-### Economy Management
-
-- **Budget each turn** - Allocate spending before the turn processes; avoid surprises
-- **Diversify income** - Trade, taxes, and loans each have advantages and disadvantages
-- **Plan for loans** - Loans require repayment with interest; ensure you can afford payments
-- **Monitor inflation** - High spending causes inflation; control inflation through reserve building
-- **Track transactions** - Review `/transactions history` regularly to spot errors or fraud
-
-### Diplomatic Strategy
-
-- **Document agreements** - Use press releases to formalize treaties; create accountability
-- **Build trust gradually** - Honor small agreements before committing to major alliances
-- **Balance alliances** - Multiple smaller allies are more stable than dependency on one power
-- **Plan wars carefully** - Unprepared wars destroy prestige; ensure military readiness
-- **Use espionage cautiously** - Caught espionage damages reputation; consider the risk-reward
+- Diversify your economy through trade routes and multiple income sources
+- Plan military spending to ensure your budget covers upkeep
+- Invest in infrastructure for long-term production bonuses
+- Monitor stability to avoid coup risks
+- Document agreements using press releases for accountability

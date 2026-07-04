@@ -135,11 +135,11 @@ Players cannot fill their own offers. A nation with sanctions cannot receive res
    ```
    This shows all 9 resource types with current stockpile and production rate (ephemeral, visible only to you).
 
-2. **View another nation:**
+2. **View a nation's resource sheet:**
    ```
-   /nation view player:@PlayerName
+   /nation view
    ```
-   Shows the target player's resource sheet publicly.
+   Shows a nation's resource sheet (defaults to your own if no player specified).
 
 3. **List all nations:**
    ```

@@ -8,8 +8,9 @@ This repository contains the documentation site for our open-source projects, bu
 
 ## Projects
 
-- **[Nova Discord Bot](./docs/projects/nova)**: A bot for daily Na'vi words and announcements (Deprecated).
-- **[A.P.O.L.L.O Discord Bot](./docs/projects/apollo)**: A feature-rich Discord bot with utility and moderation commands.
+- **[A.P.O.L.L.O Discord Bot](./docs/projects/apollo/intro)**: A feature-rich Discord bot with plugin architecture, utility and moderation commands.
+- **[Nikolai-Bot NRP](./docs/projects/nikolai-bot/intro)**: A comprehensive nation roleplay Discord bot.
+- **[TaiscaTime Bot](./docs/projects/taisca-time-bot/intro)**: In-game calendar tracking for NRP communities.
 
 ## Development
 

@@ -19,21 +19,67 @@ A.P.O.L.L.O recognizes different user roles with varying permission levels:
 
 A.P.O.L.L.O commands are organized into logical groups to help you find what you need:
 
-- **Nova Subsystem** — Voice channel management and navigation
+- **Interlink Plugin** — Cross-bot communication and remote management
 - **Utility Commands** — General-purpose tools for information and interaction
 - **Moderation Commands** — User management and server safety
 - **Ticket System** — Support ticket creation and management
 - **Admin Commands** — Server configuration and system management
 
-## Nova Subsystem
+## Interlink Plugin
 
-### /navi
+The Interlink plugin enables cross-bot communication between Apollo ecosystem bots via a shared HTTP protocol.
 
-Manually trigger a Na'vi word post from the Nova subsystem.
+### /interlink list
 
-- **Description** — Posts a random Na'vi word with English translation from the Reykunyu API
-- **Required Permission** — Bot Owner only
-- **Frequency** — Can be used anytime; also runs automatically daily at 12:00 PM ET
+List all registered bots in the interlink network.
+
+- **Required Permission** — Administrator
+
+### /interlink register
+
+Register a new bot in the interlink network.
+
+- **Bot Name** — Name of the bot to register
+- **Bot URL** — Base URL of the bot's interlink server
+- **Required Permission** — Administrator
+
+### /interlink remove
+
+Remove a registered bot from the interlink network.
+
+- **Bot Name** — Name of the bot to remove
+- **Required Permission** — Administrator
+
+### /interlink send
+
+Send a command to a registered bot via the interlink protocol.
+
+- **Bot Name** — Target bot name
+- **Command** — Command to send
+- **Payload** — JSON payload string (optional)
+- **Required Permission** — Administrator
+
+### /interlink broadcast
+
+Broadcast a message to all registered bots in the interlink network.
+
+- **Command** — Command to broadcast
+- **Payload** — JSON payload string (optional)
+- **Required Permission** — Administrator
+
+### /interlink rotate-key
+
+Rotate the shared API key for interlink authentication.
+
+- **Required Permission** — Administrator
+
+### /interlink override
+
+Manage override states on remote bots via interlink.
+
+- **Bot Name** — Target bot name
+- **Action** — `activate` or `deactivate`
+- **Required Permission** — Administrator
 
 ## Utility Commands
 
@@ -327,6 +373,13 @@ Manage A.P.O.L.L.O system settings.
 - **Setting** — The configuration option to change
 - **Value** — New value for the setting
 - **Response** — Confirmation of update
+
+### Global Ban (User Context Menu)
+
+A user context menu command (right-click on a user → Apps → Global Ban) for cross-server ban enforcement.
+
+- **Required Permission** — Bot Owner only
+- **Behavior** — Bans the target user across all servers the bot shares with the owner, creating case records for each action
 
 ### /queue
 

@@ -58,7 +58,19 @@ const sidebars: SidebarsConfig = {
             'projects/okhit/troubleshooting',
           ],
         },
-        'projects/nova',
+        {
+          type: 'category',
+          label: 'TaiscaTime Bot',
+          collapsible: true,
+          collapsed: false,
+          items: [
+            'projects/taisca-time-bot/intro',
+            'projects/taisca-time-bot/user-guide',
+            'projects/taisca-time-bot/developer-guide',
+            'projects/taisca-time-bot/command-reference',
+            'projects/taisca-time-bot/troubleshooting',
+          ],
+        },
         {
           type: 'category',
           label: 'Starlight NRP Bot',

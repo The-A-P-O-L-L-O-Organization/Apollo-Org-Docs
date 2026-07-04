@@ -20,7 +20,7 @@ function HomepageHeader() {
         <div className={styles.buttons}>
           <Link
             className="button button--primary button--lg"
-            to="/docs/projects/nova">
+            to="/docs/intro">
             Explore Projects
           </Link>
           <Link

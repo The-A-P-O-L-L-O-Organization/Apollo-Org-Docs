@@ -6,28 +6,151 @@ sidebar_position: 4
 
 Complete reference for all A.P.O.L.L.O commands.
 
-## Nova Commands
+## Interlink Commands
 
-### /navi
+The Interlink plugin enables cross-bot HTTP communication between Apollo ecosystem bots.
 
-Manually trigger a Na'vi word post from the Nova subsystem.
+### /interlink list
+
+List all registered bots in the interlink network.
 
 **Usage:**
 ```
-/navi
+/interlink list
 ```
 
-**Required Permission:** Bot Owner only
+**Required Permission:** Administrator
 
-**Description:** Posts a random Na'vi word with English translation from the Reykunyu API to the configured NAVI_CHANNEL_ID. Part of the Nova subsystem which also automatically posts a daily Na'vi word at 12:00 PM ET.
+**Returns:** Table of registered bots with name, URL, and status.
 
 **Example:**
 ```
-/navi
-→ Posts embed with Na'vi word and English translation
+/interlink list
+→ Shows all registered bots with connection status
+```
+
+### /interlink register
+
+Register a new bot in the interlink network.
+
+**Usage:**
+```
+/interlink register bot_name:<name> bot_url:<url>
+```
+
+**Options:**
+- `bot_name` (required): Name of the bot to register
+- `bot_url` (required): Base URL of the bot's interlink server (e.g., `http://bot-host:3457`)
+
+**Required Permission:** Administrator
+
+**Example:**
+```
+/interlink register bot_name:"nikolai-bot" bot_url:"http://nikolai-bot:3457"
+→ Bot registered successfully
+```
+
+### /interlink remove
+
+Remove a registered bot from the interlink network.
+
+**Usage:**
+```
+/interlink remove bot_name:<name>
+```
+
+**Options:**
+- `bot_name` (required): Name of the bot to remove
+
+**Required Permission:** Administrator
+
+**Example:**
+```
+/interlink remove bot_name:"nikolai-bot"
+→ Bot removed from interlink network
+```
+
+### /interlink send
+
+Send a command to a registered bot via the interlink protocol.
+
+**Usage:**
+```
+/interlink send bot_name:<name> command:<command> [payload:<json>]
+```
+
+**Options:**
+- `bot_name` (required): Target bot name
+- `command` (required): Command to send
+- `payload` (optional): JSON payload string
+
+**Required Permission:** Administrator
+
+**Example:**
+```
+/interlink send bot_name:"nikolai-bot" command:"ping"
+/interlink send bot_name:"taisca-time" command:"override" payload:'{"userId":"123"}'
+```
+
+### /interlink broadcast
+
+Broadcast a message to all registered bots.
+
+**Usage:**
+```
+/interlink broadcast command:<command> [payload:<json>]
+```
+
+**Options:**
+- `command` (required): Command to broadcast
+- `payload` (optional): JSON payload string
+
+**Required Permission:** Administrator
+
+**Example:**
+```
+/interlink broadcast command:"ping"
+→ Receives pong responses from all active bots
+```
+
+### /interlink rotate-key
+
+Rotate the shared API key for interlink authentication.
+
+**Usage:**
+```
+/interlink rotate-key
+```
+
+**Required Permission:** Administrator
+
+**Description:** Generates a new shared API key for interlink authentication. All registered bots must update their configuration with the new key.
+
+### /interlink override
+
+Manage override states on remote bots via interlink.
+
+**Usage:**
+```
+/interlink override bot_name:<name> action:<activate|deactivate>
+```
+
+**Options:**
+- `bot_name` (required): Target bot name
+- `action` (required): `activate` or `deactivate`
+
+**Required Permission:** Administrator
+
+**Description:** Activates or deactivates override mode on a remote bot. Override mode temporarily grants the specified user elevated permissions, bypassing standard role checks.
+
+**Example:**
+```
+/interlink override bot_name:"taisca-time" action:activate
 ```
 
 ---
+
+## Utility Commands
 
 ## Utility Commands
 
@@ -1107,6 +1230,28 @@ Update a plugin to the latest version.
 /plugin update level-system
 /plugin update custom-commands v2.5.0
 ```
+
+
+### Global Ban (Context Menu)
+
+Cross-server ban enforcement through user context menu.
+
+**Usage:** Right-click on a user → Apps → Global Ban
+
+**Required Permission:** Bot Owner only
+
+**Description:** Bans the target user across all servers the bot shares with the owner. Creates case records for each ban action performed.
+
+**Example:**
+```
+Right-click user → Apps → Global Ban
+→ User banned across all shared servers
+```
+
+**Notes:**
+- Only visible to users in the `OWNER_IDS` environment variable
+- Creates individual case records per server
+- Cannot be undone through the bot (must manually unban per server)
 
 ---
 

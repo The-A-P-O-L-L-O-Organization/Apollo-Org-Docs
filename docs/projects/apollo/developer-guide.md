@@ -21,7 +21,7 @@ Before you begin, ensure you have the following installed:
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/Apollo-Org/apollo-bot.git
+   git clone https://github.com/The-A-P-O-L-L-O-Organization/Apollo-Discord-Bot.git
    cd apollo-bot
    ```
 
@@ -40,10 +40,10 @@ Before you begin, ensure you have the following installed:
 2. **Edit `.env` with your development settings:**
    ```
    DISCORD_TOKEN=your_test_bot_token
-   DISCORD_CLIENT_ID=your_client_id
-   DISCORD_GUILD_ID=your_test_guild_id
+   CLIENT_ID=your_client_id
+   GUILD_ID=your_test_guild_id
    DATABASE_URL=sqlite://./apollo.db
-   REDIS_URL=redis://localhost:6379
+   REDIS_HOST=localhost
    ```
 
 ### Start Development
@@ -79,7 +79,8 @@ src/
 │   ├── moderation/          # Moderation commands
 │   ├── tickets/             # Ticket system
 │   ├── automod/             # Auto-moderation
-│   └── nova/                # Nova AI integration
+│   ├── interlink/           # Cross-bot interlink communication
+│   └── integrations/        # External integrations
 ├── db/
 │   ├── knex.js              # Database configuration
 │   ├── adapter.js           # Database adapter

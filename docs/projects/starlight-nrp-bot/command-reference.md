@@ -27,7 +27,7 @@ View your own nation's resource stockpiles and production rates. Response is eph
 
 ### `/nation view`
 
-View any nation's resource sheet. If no player is specified, defaults to your own nation.
+View a nation's resource sheet. If no player is specified, defaults to your own nation.
 
 **Permission:** Any server member
 
@@ -37,7 +37,7 @@ View any nation's resource sheet. If no player is specified, defaults to your ow
 
 **Example:**
 ```
-/nation view player:@TerranFed
+/nation view
 ```
 
 ---

@@ -10,7 +10,7 @@ A modular, horizontally-scalable Discord bot built with discord.js featuring a p
 
 - **Plugin Architecture**: Modular plugin system with inter-plugin communication
 - **Multi-Instance Scaling**: Gateway + worker split with BullMQ work queues
-- **Nova Subsystem**: Daily Na'vi word posting from Reykunyu API
+- **Interlink Plugin**: Cross-bot HTTP communication protocol for the Apollo ecosystem
 - **Welcome System**: Automatic greeting for new members
 - **Utility Commands**: 20+ commands for server management
 - **Moderation Suite**: Kick, ban, mute, warn, purge with logging
@@ -126,6 +126,8 @@ REDIS_HOST=redis
 | `DATABASE_URL` | No | — | PostgreSQL connection string |
 | `QUEUE_ENABLED` | No | `false` | Enable BullMQ work queue |
 | `REDIS_HOST` | No | `localhost` | Redis host |
+| `INTERLINK_PORT` | No | `3456` | Interlink HTTP server port |
+| `INTERLINK_API_KEY` | No | — | Shared secret for cross-bot authentication |
 
 ## Verify Setup
 
